@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:fly_ziki/utils/routes.dart';
+import 'package:fly_ziki/backend/blogin.dart';
 
 class RegisterPage extends StatefulWidget {
   @override
@@ -8,166 +8,96 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
-  String name = "Ansar";
-  String password = "AnsarAli";
-
   final _ucontroller = TextEditingController();
   final _pcontroller = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  final AuthService _auth = AuthService();
 
-  _moveTohome(BuildContext context) async {
+  _handleRegister() async {
     if (_formKey.currentState!.validate()) {
-      if (_ucontroller.text == name && _pcontroller.text == password) {
-        Navigator.pushNamed(context, MyRoutes.homeRoute);
+      int result = await _auth.registerUser(
+        _ucontroller.text,
+        _pcontroller.text,
+      );
+
+      if (result == 1) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text("Account Created!")));
+        Navigator.pop(context); // Go back to Login
+      } else if (result == 2) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text("Username already exists")));
+      } else {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text("Error saving data")));
       }
     }
   }
 
   @override
-  void dispose() {
-    _ucontroller.dispose();
-    _pcontroller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      child: SafeArea(
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
         child: Form(
           key: _formKey,
           child: SingleChildScrollView(
             child: Column(
               children: [
-                Column(
-                  children: [
-                    Image.asset(
-                      "assets/images/icon.png",
-                      width: 300,
-                      height: 300,
-                      fit: BoxFit.fitWidth,
-                    ),
-                  ],
-                ),
-
-                SizedBox(height: 20),
+                Image.asset("assets/images/icon.png", width: 300, height: 300),
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16, horizontal: 32),
+                  padding: EdgeInsets.symmetric(horizontal: 32),
                   child: Column(
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 20.0),
-                        child: Text(
-                          "Welcome  To Fly Ziki 👋",
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.deepPurple,
-                          ),
+                      Text(
+                        "Create Account 👋",
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepPurple,
                         ),
                       ),
+                      SizedBox(height: 20),
                       TextFormField(
                         controller: _ucontroller,
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return "Username cannot be empty";
-                          } else if (value != name) {
-                            return "Account Already Exist ";
-                          }
-                          return null;
-                        },
                         decoration: InputDecoration(
-                          hintText: "Enter Username",
-                          labelText: "Username",
+                          labelText: "New Username",
+                          prefixIcon: Icon(CupertinoIcons.person_add),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(30.0),
+                            borderRadius: BorderRadius.circular(30),
                           ),
-                          prefixIcon: Icon(CupertinoIcons.person),
                         ),
+                        validator: (v) =>
+                            v!.isEmpty ? "Choose a username" : null,
                       ),
                       SizedBox(height: 20),
                       TextFormField(
                         controller: _pcontroller,
                         obscureText: true,
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return "Password cannot be empty";
-                          } else if (value.length < 6) {
-                            return "Password should Be 6 characters long";
-                          } else if (value != password) {
-                            return "Account Already Exist";
-                          }
-                          return null;
-                        },
                         decoration: InputDecoration(
-                          hintText: "Enter Password",
-                          labelText: "Password",
+                          labelText: "New Password",
+                          prefixIcon: Icon(CupertinoIcons.lock_circle),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(30.0),
+                            borderRadius: BorderRadius.circular(30),
                           ),
-                          prefixIcon: Icon(CupertinoIcons.lock),
                         ),
+                        validator: (v) =>
+                            v!.length < 6 ? "Min 6 characters" : null,
                       ),
-                      SizedBox(height: 20),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SizedBox(
-                            height: 50,
-                            width: 120,
-                            child: Material(
-                              color: Colors.deepPurple,
-                              borderRadius: BorderRadius.circular(10),
-                              child: InkWell(
-                                onTap: () => _moveTohome(context),
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    vertical: 12,
-                                    horizontal: 24,
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      "Register",
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 16,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          SizedBox(width: 20),
-                          SizedBox(
-                            height: 50,
-                            width: 120,
-                            child: Material(
-                              color: Colors.deepPurple,
-                              borderRadius: BorderRadius.circular(10),
-                              child: InkWell(
-                                onTap: () => Navigator.pushNamed(context, '/'),
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    vertical: 12,
-                                    horizontal: 24,
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      "Login",
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 16,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
+                      SizedBox(height: 30),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          minimumSize: Size(200, 50),
+                          backgroundColor: Colors.deepPurple,
+                        ),
+                        onPressed: _handleRegister,
+                        child: Text(
+                          "Register Now",
+                          style: TextStyle(color: Colors.white),
+                        ),
                       ),
                     ],
                   ),
