@@ -1,7 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:fly_ziki/backend/user.dart';
 import 'package:fly_ziki/utils/routes.dart';
-import 'package:fly_ziki/backend/blogin.dart'; // Import your service
+import 'package:fly_ziki/backend/blogin.dart';
+import 'package:fly_ziki/backend/bcheck.dart';
 
 class LoginPage extends StatefulWidget {
   @override
@@ -13,16 +15,26 @@ class _LoginPageState extends State<LoginPage> {
   final _pcontroller = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   final AuthService _auth = AuthService();
+  final check _c = check();
+  final User u = User();
 
   _handleLogin() async {
     if (_formKey.currentState!.validate()) {
-      bool success = await _auth.validateUser(_ucontroller.text, _pcontroller.text);
-      
+      bool success = await _auth.validateUser(
+        _ucontroller.text,
+        _pcontroller.text,
+      );
+
       if (success) {
+        await _c.repvalue();
+        await u.copydetails(_ucontroller.text, _pcontroller.text);
         Navigator.pushReplacementNamed(context, MyRoutes.homeRoute);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Invalid Credentials"), backgroundColor: Colors.red),
+          SnackBar(
+            content: Text("Invalid Credentials"),
+            backgroundColor: Colors.red,
+          ),
         );
       }
     }
@@ -30,7 +42,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold( // Added Scaffold to fix your previous error
+    return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Form(
@@ -43,29 +55,55 @@ class _LoginPageState extends State<LoginPage> {
                   padding: EdgeInsets.symmetric(horizontal: 32),
                   child: Column(
                     children: [
-                      Text("Welcome Back 👋", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.deepPurple)),
+                      Text(
+                        "Welcome Back 👋",
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepPurple,
+                        ),
+                      ),
                       SizedBox(height: 20),
                       TextFormField(
                         controller: _ucontroller,
-                        decoration: InputDecoration(labelText: "Username", prefixIcon: Icon(CupertinoIcons.person), border: OutlineInputBorder(borderRadius: BorderRadius.circular(30))),
+                        decoration: InputDecoration(
+                          labelText: "Username",
+                          prefixIcon: Icon(CupertinoIcons.person),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                        ),
                         validator: (v) => v!.isEmpty ? "Enter username" : null,
                       ),
                       SizedBox(height: 20),
                       TextFormField(
                         controller: _pcontroller,
                         obscureText: true,
-                        decoration: InputDecoration(labelText: "Password", prefixIcon: Icon(CupertinoIcons.lock), border: OutlineInputBorder(borderRadius: BorderRadius.circular(30))),
+                        decoration: InputDecoration(
+                          labelText: "Password",
+                          prefixIcon: Icon(CupertinoIcons.lock),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                        ),
                         validator: (v) => v!.isEmpty ? "Enter password" : null,
                       ),
                       SizedBox(height: 30),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          ElevatedButton(onPressed: _handleLogin, child: Text("Login")),
+                          ElevatedButton(
+                            onPressed: _handleLogin,
+                            child: Text("Login"),
+                          ),
                           SizedBox(width: 10),
-                          TextButton(onPressed: () => Navigator.pushNamed(context, '/register'), child: Text("Register")),
+                          TextButton(
+                            onPressed: () =>
+                                Navigator.pushNamed(context, '/register'),
+                            child: Text("Register"),
+                          ),
                         ],
-                      )
+                      ),
                     ],
                   ),
                 ),

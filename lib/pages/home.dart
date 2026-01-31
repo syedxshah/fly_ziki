@@ -1,18 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
-class pdata {
-  String a = "test";
-  final IconData b = Icons.telegram;
-  pdata({required String a, required IconData b});
-  
-}
-
-List<pdata> p = [
-  pdata(a: "History", b: Icons.shopping_bag_outlined),
-  pdata(a: "About", b: Icons.adb_outlined),
-  pdata(a: "Logout", b: Icons.logout),
-];
+import 'package:fly_ziki/backend/bcheck.dart';
+import 'package:fly_ziki/pages/Login_page.dart';
+import 'package:fly_ziki/utils/routes.dart';
+import 'package:fly_ziki/backend/user.dart';
 
 class HomePage extends StatefulWidget {
   HomePage({super.key});
@@ -22,11 +13,18 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  User u = User();
+  Setd d = Setd();
+
   int _currentIndex = 0;
   int _expandedIndex = -1;
-  String name = "Ali";
+  String name = "";
   String hemail = "*****@***.***";
   String hnum = "+92*****";
+  String mail = "";
+  String num = "";
+  int pi = 1;
+  late bool pic = false, mail_ = false, num_ = false;
 
   @override
   Widget build(BuildContext context) {
@@ -42,13 +40,31 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
       ),
-      // This is where you "draw" the navigation bar
+   
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
+        onTap: (index) async {
+       
+          if (index == 2) {
+        
+            List<dynamic> details = await d.set();
+            if (details[2] != "N/A") {
+              details[2] = ('+92${details[2]}');
+            }
+
+           
+            setState(() {
+              name = details[3]; 
+              mail = details[0];
+              num = details[2];
+              pi = int.tryParse(details[4]) ?? 0;
+              _currentIndex = index;
+            });
+          } else {
+            setState(() {
+              _currentIndex = index;
+            });
+          }
         },
         selectedItemColor: Colors.deepPurple,
         items: const [
@@ -207,6 +223,7 @@ class _HomePageState extends State<HomePage> {
               child: Column(
                 children: [
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
                     spacing: 10,
                     children: [
                       Column(
@@ -241,50 +258,90 @@ class _HomePageState extends State<HomePage> {
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(left: 30),
-                            child: Row(
-                              spacing: 20,
-                              children: [
-                                Text(
-                                  hemail,
-                                  style: TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
+                            padding: const EdgeInsets.only(left: 0),
+                            child: SizedBox(
+                              width: 150,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                spacing: 00,
+                                children: [
+                                  Text(
+                                    mail_ == false ? hemail : mail,
+                                    style: TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                ),
-                                Icon(CupertinoIcons.eye_fill, size: 12),
-                              ],
+                                  Padding(
+                                    padding: const EdgeInsets.all(0.0),
+                                    child: IconButton(
+                                      onPressed: () {
+                                        setState(() {
+                                          mail_ = !mail_;
+                                        });
+                                      },
+                                      icon: mail_ == false
+                                          ? Icon(
+                                              CupertinoIcons.eye_fill,
+                                              size: 12,
+                                            )
+                                          : Icon(
+                                              CupertinoIcons.eye_slash_fill,
+                                              size: 12,
+                                            ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
 
                           Padding(
                             padding: const EdgeInsets.only(left: 30),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              spacing: 20,
-                              children: [
-                                Text(
-                                  hnum,
-                                  style: TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
+                            child: SizedBox(
+                              width: 150,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                spacing: 10,
+                                children: [
+                                  Text(
+                                    num_ == false ? hnum : num,
+                                    style: TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                ),
-                                Icon(CupertinoIcons.eye_fill, size: 12),
-                              ],
+                                  IconButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        num_ = !num_;
+                                      });
+                                    },
+                                    icon: num_ == false
+                                        ? Icon(
+                                            CupertinoIcons.eye_fill,
+                                            size: 12,
+                                          )
+                                        : Icon(
+                                            CupertinoIcons.eye_slash_fill,
+                                            size: 12,
+                                          ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
                       ),
                       Container(
-                        alignment: Alignment.centerRight,
-                        width: 150,
+                        alignment: Alignment.center,
+                        width: 120,
                         child: CircleAvatar(
                           radius: 50,
                           backgroundImage: AssetImage(
-                            "assets/images/avatar.png",
+                            "assets/images/boy_pic.png",
                           ),
                         ),
                       ),
@@ -292,14 +349,22 @@ class _HomePageState extends State<HomePage> {
                   ),
                   Divider(),
                   Padding(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 50,
+                      vertical: 8,
+                    ),
                     child: InkWell(
                       child: SizedBox(
-                        child: Text(
-                          "Edit",
-                          style: TextStyle(
-                            color: Colors.deepPurple,
-                            fontSize: 14,
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.pushNamed(context, MyRoutes.editRoute);
+                          },
+                          child: Text(
+                            "Edit",
+                            style: TextStyle(
+                              color: Colors.deepPurple,
+                              fontSize: 14,
+                            ),
                           ),
                         ),
                       ),
@@ -308,13 +373,56 @@ class _HomePageState extends State<HomePage> {
                 ],
               ),
             ),
-            ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: 3,
-              itemBuilder: (context, index) {
-                return _list(p[index].a, p[index].b);
+            InkWell(
+              onTap: () {
+                Navigator.pushNamed(context, MyRoutes.historyRoute);
               },
+              child: Card(
+                color: Colors.white,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Row(
+                    spacing: 8,
+                    children: [
+                      Icon(CupertinoIcons.arrow_counterclockwise_circle),
+                      Text("History"),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            InkWell(
+              onTap: () {
+                showcredit();
+              },
+              child: Card(
+                color: Colors.white,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Row(
+                    spacing: 8,
+                    children: [
+                      Icon(CupertinoIcons.person_3_fill),
+                      Text("Credit"),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            InkWell(
+              onTap: () {
+                _showLogoutDialog();
+              },
+              child: Card(
+                color: Colors.white,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Row(
+                    spacing: 8,
+                    children: [Icon(Icons.logout_rounded), Text("Logout")],
+                  ),
+                ),
+              ),
             ),
           ],
         ),
@@ -330,16 +438,6 @@ class _HomePageState extends State<HomePage> {
     } else {
       return _profile();
     }
-  }
-
-  Widget _list(String a, IconData ico) {
-    return Card(
-      color: Colors.white,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(spacing: 8, children: [Icon(ico), Text(a)]),
-      ),
-    );
   }
 
   Widget _listviewdetail(
@@ -383,6 +481,76 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
+    );
+  }
+
+  void _showLogoutDialog() {
+    check c = check();
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("Logout"),
+          content: const Text("Are you sure you want to log out?"),
+          actions: [
+            // 1. The Cancel Button: Just closes the dialog
+            TextButton(
+              child: const Text("Cancel"),
+              onPressed: () => Navigator.pop(context),
+            ),
+
+            // 2. The Logout Button: Clears state and goes to Login
+            TextButton(
+              child: const Text("Logout", style: TextStyle(color: Colors.red)),
+              onPressed: () async {
+                // Reset the file state using your check class
+                // Assuming you want to set it back to the "not logged in" state
+                await c.rpvalue();
+                await u.deldetails();
+
+                // Navigate to Login and clear all history
+                if (mounted) {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => LoginPage()),
+                    (route) => false,
+                  );
+                }
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void showcredit() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("Credit 💎"),
+          content: SizedBox(
+            height: 150,
+            child: const Column(
+              children: [
+                Text("Our Team Members"),
+                Text("Mr Zakriah   259"),
+                Text("Mr Arslan    276"),
+                Text("Mr Abdullah   258"),
+                Text("Mr Ansar      267"),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton.icon(
+              onPressed: () => Navigator.pop(context),
+              icon: Icon(Icons.thumb_up_sharp),
+              label: Text("Great Work"),
+            ),
+          ],
+        );
+      },
     );
   }
 }
