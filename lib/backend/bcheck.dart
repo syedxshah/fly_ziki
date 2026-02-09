@@ -1,13 +1,10 @@
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 
-
-// 2 means login page 
-// 1 means home page 
+// 2 means login page
+// 1 means home page
 
 class check {
-
-  
   Future<String> get _localPath async {
     final directory = await getApplicationDocumentsDirectory();
     return directory.path;

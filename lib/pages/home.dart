@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fly_ziki/backend/bcheck.dart';
+import 'package:fly_ziki/backend/flight.dart';
 import 'package:fly_ziki/pages/Login_page.dart';
 import 'package:fly_ziki/utils/routes.dart';
 import 'package:fly_ziki/backend/user.dart';
@@ -13,6 +14,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final dummylist = List.generate(8, (index) => data.flights[index]);
+
   User u = User();
   Setd d = Setd();
 
@@ -23,8 +26,8 @@ class _HomePageState extends State<HomePage> {
   String hnum = "+92*****";
   String mail = "";
   String num = "";
-  int pi = 1;
-  late bool pic = false, mail_ = false, num_ = false;
+  int pi = 0;
+  late bool mail_ = false, num_ = false;
 
   @override
   Widget build(BuildContext context) {
@@ -40,21 +43,18 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
       ),
-   
+
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) async {
-       
           if (index == 2) {
-        
             List<dynamic> details = await d.set();
             if (details[2] != "N/A") {
               details[2] = ('+92${details[2]}');
             }
 
-           
             setState(() {
-              name = details[3]; 
+              name = details[3];
               mail = details[0];
               num = details[2];
               pi = int.tryParse(details[4]) ?? 0;
@@ -189,20 +189,21 @@ class _HomePageState extends State<HomePage> {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32.0),
         child: ListView.builder(
-          itemCount: 8,
+          itemCount: dummylist.length,
           itemBuilder: (context, index) {
             if (_expandedIndex == index) {
               return _listviewdetail(
                 CupertinoIcons.airplane,
-                "Source",
-                "Destination",
+                dummylist[index].fly,
+                dummylist[index].land,
+                dummylist[index].dec,
                 index,
               );
             } else {
               return _listview(
                 CupertinoIcons.airplane,
-                "Source",
-                "Destination",
+                dummylist[index].fly,
+                dummylist[index].land,
                 index,
               );
             }
@@ -215,73 +216,108 @@ class _HomePageState extends State<HomePage> {
   Widget _profile() {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 8.0),
         child: Column(
           children: [
             Card(
               color: Colors.white,
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    spacing: 10,
-                    children: [
-                      Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                              bottom: 20,
-                              top: 20,
-                              left: 30,
-                              right: 10,
-                            ),
-                            child: Row(
-                              spacing: 30,
-                              children: [
-                                Text(
-                                  "Profile:",
-                                  style: TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+              child: Container(
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 250,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  bottom: 20,
+                                  top: 20,
+                                  left: 30,
+                                  right: 10,
                                 ),
-                                Text(
-                                  name,
-                                  style: TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 0),
-                            child: SizedBox(
-                              width: 150,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                spacing: 00,
-                                children: [
-                                  Text(
-                                    mail_ == false ? hemail : mail,
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.bold,
+                                child: Row(
+                                  spacing: 30,
+                                  children: [
+                                    Text(
+                                      "Profile:",
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(0.0),
-                                    child: IconButton(
+                                    Text(
+                                      name,
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 30),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  spacing: 00,
+                                  children: [
+                                    Text(
+                                      mail_ == false ? hemail : mail,
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(0.0),
+                                      child: IconButton(
+                                        onPressed: () {
+                                          setState(() {
+                                            mail_ = !mail_;
+                                          });
+                                        },
+                                        icon: mail_ == false
+                                            ? Icon(
+                                                CupertinoIcons.eye_fill,
+                                                size: 12,
+                                              )
+                                            : Icon(
+                                                CupertinoIcons.eye_slash_fill,
+                                                size: 12,
+                                              ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+                              Padding(
+                                padding: const EdgeInsets.only(left: 30),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  spacing: 10,
+                                  children: [
+                                    Text(
+                                      num_ == false ? hnum : num,
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    IconButton(
                                       onPressed: () {
                                         setState(() {
-                                          mail_ = !mail_;
+                                          num_ = !num_;
                                         });
                                       },
-                                      icon: mail_ == false
+                                      icon: num_ == false
                                           ? Icon(
                                               CupertinoIcons.eye_fill,
                                               size: 12,
@@ -291,106 +327,54 @@ class _HomePageState extends State<HomePage> {
                                               size: 12,
                                             ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                          ),
-
-                          Padding(
-                            padding: const EdgeInsets.only(left: 30),
-                            child: SizedBox(
-                              width: 150,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                spacing: 10,
-                                children: [
-                                  Text(
-                                    num_ == false ? hnum : num,
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  IconButton(
-                                    onPressed: () {
-                                      setState(() {
-                                        num_ = !num_;
-                                      });
-                                    },
-                                    icon: num_ == false
-                                        ? Icon(
-                                            CupertinoIcons.eye_fill,
-                                            size: 12,
-                                          )
-                                        : Icon(
-                                            CupertinoIcons.eye_slash_fill,
-                                            size: 12,
-                                          ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Container(
-                        alignment: Alignment.center,
-                        width: 120,
-                        child: CircleAvatar(
-                          radius: 50,
-                          backgroundImage: AssetImage(
-                            "assets/images/boy_pic.png",
+                            ],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  Divider(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 50,
-                      vertical: 8,
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            CircleAvatar(
+                              radius: 50,
+                              backgroundImage: pi == 0
+                                  ? AssetImage("assets/images/boy_pic.png")
+                                  : AssetImage("assets/images/girl_pic.png"),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                    child: InkWell(
-                      child: SizedBox(
-                        child: InkWell(
-                          onTap: () {
-                            Navigator.pushNamed(context, MyRoutes.editRoute);
-                          },
-                          child: Text(
-                            "Edit",
-                            style: TextStyle(
-                              color: Colors.deepPurple,
-                              fontSize: 14,
+                    Divider(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 50,
+                        vertical: 8,
+                      ),
+                      child: InkWell(
+                        child: SizedBox(
+                          child: InkWell(
+                            onTap: () {
+                              Navigator.pushNamed(context, MyRoutes.editRoute);
+                            },
+                            child: Text(
+                              "Edit",
+                              style: TextStyle(
+                                color: Colors.deepPurple,
+                                fontSize: 14,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            InkWell(
-              onTap: () {
-                Navigator.pushNamed(context, MyRoutes.historyRoute);
-              },
-              child: Card(
-                color: Colors.white,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Row(
-                    spacing: 8,
-                    children: [
-                      Icon(CupertinoIcons.arrow_counterclockwise_circle),
-                      Text("History"),
-                    ],
-                  ),
+                  ],
                 ),
               ),
             ),
+
             InkWell(
               onTap: () {
                 showcredit();
@@ -444,16 +428,17 @@ class _HomePageState extends State<HomePage> {
     IconData icon,
     String title,
     String destination,
+    String dec,
     int index,
   ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Card(
-        color: Colors.deepPurple, // Highlight the expanded card
+        color: Colors.deepPurple,
         child: InkWell(
           onTap: () {
             setState(() {
-              _expandedIndex = -1; // Collapse when clicked again
+              _expandedIndex = -1;
             });
           },
           child: Padding(
@@ -473,9 +458,7 @@ class _HomePageState extends State<HomePage> {
                   ],
                 ),
                 const Divider(),
-                const Text(
-                  "Details are shown here! Extra info about your flight...",
-                ),
+                Text(dec),
               ],
             ),
           ),

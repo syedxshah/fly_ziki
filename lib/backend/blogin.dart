@@ -23,8 +23,11 @@ class AuthService {
       for (var line in lines) {
         if (line.split(',')[0] == username) return 2; // Conflict
       }
-
-      await file.writeAsString('$username,$password\n', mode: FileMode.append);
+      // $username,$Password,$Num,$Name,$Pic
+      await file.writeAsString(
+        '$username,$password,N/A,N/A,1\n',
+        mode: FileMode.append,
+      );
       return 1;
     } catch (e) {
       return 2;
