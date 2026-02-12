@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fly_ziki/home/booking.dart';
+import 'package:fly_ziki/home/destination.dart';
+import 'package:fly_ziki/home/schedule.dart';
+import 'package:fly_ziki/home/support.dart';
 import 'package:fly_ziki/pages/Login_page.dart';
 import 'package:fly_ziki/pages/edit.dart';
 import 'package:fly_ziki/pages/history.dart';
@@ -35,6 +39,11 @@ class MainApp extends StatelessWidget {
         MyRoutes.registerRoute: (context) => RegisterPage(),
         MyRoutes.editRoute: (context) => EditScreen(),
         MyRoutes.historyRoute: (context) => History(),
+        MyRoutes.bookingRoute: (context) => Booking(),
+        MyRoutes.destinationRoute: (context) => Destination(),
+        MyRoutes.scheduleRoute: (context) => Schedule(),
+        MyRoutes.supportRoute: (context) => Support(),
+        MyRoutes.alertRoute: (context) => Support(),
       },
     );
   }

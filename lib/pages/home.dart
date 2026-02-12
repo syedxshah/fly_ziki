@@ -98,13 +98,28 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 40, color: Colors.deepPurple),
-          const SizedBox(height: 10),
-          Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-        ],
+      child: InkWell(
+        onTap: () {
+          if (title == "Bookings") {
+            Navigator.pushNamed(context, MyRoutes.bookingRoute);
+          } else if (title == "Destinations") {
+            Navigator.pushNamed(context, MyRoutes.destinationRoute);
+          } else if (title == "Alerts") {
+            Navigator.pushNamed(context, MyRoutes.alertRoute);
+          } else if (title == "Schedules") {
+            Navigator.pushNamed(context, MyRoutes.scheduleRoute);
+          } else if (title == "Support") {
+            Navigator.pushNamed(context, MyRoutes.supportRoute);
+          }
+        },
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 40, color: Colors.deepPurple),
+            const SizedBox(height: 10),
+            Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+          ],
+        ),
       ),
     );
   }
