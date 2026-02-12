@@ -26,17 +26,25 @@ class _EditScreenState extends State<EditScreen> {
       _nucontroller.text,
       _gcontroller.toString(),
     );
-    if (val == 1) {
+    var part = await de.ExtUser(
+      _ucontroller.text,
+      _pcontroller.text,
+      _ncontroller.text,
+      _nucontroller.text,
+      _gcontroller.toString(),
+    );
+
+    if (val == 1 || part != "Success") {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Failed To Update"),
+          content: Center(child: Text(part)),
           backgroundColor: Colors.red,
         ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Sucessfully Updated"),
+          content: Center(child: Text(part)),
           backgroundColor: Colors.green,
         ),
       );

@@ -114,6 +114,11 @@ class Setd {
     return File('$path/user.txt');
   }
 
+  Future<File> get _localfile1 async {
+    final path = await _localpath;
+    return File('$path/userdata.txt');
+  }
+
   Future<List<dynamic>> set() async {
     final file = await _localfile;
     if (!await file.exists()) {
@@ -128,6 +133,38 @@ class Setd {
       part = line.split(',');
     }
     return part;
+  }
+
+  Future<String> ExtUser(
+    String uname,
+    String pass,
+    String name,
+    String num,
+    String pic,
+  ) async {
+    final file = await _localfile1;
+    if (!await file.exists()) {
+      return "System Error";
+    }
+    final lines = await file.readAsLines();
+    if (lines.isEmpty) {
+      return "Success";
+    }
+    var part = [];
+    for (var line in lines) {
+      if (line.trim().isEmpty) continue;
+      part = line.split(',');
+      if (part[0].trim().toLowerCase() == uname.trim().toLowerCase()) {
+        return "Username Already Exist";
+      }
+      if (part[2] == name) {
+        return "Name Already Exist";
+      }
+      if (part[3] == num) {
+        return "Number Already Exist";
+      }
+    }
+    return "Success";
   }
 
   Future<int> upd(
