@@ -84,7 +84,7 @@ class FutTicket {
     int f,
     int c,
     int s,
-    int id,
+    String id,
   ) async {
     final file = await _localFile;
 
@@ -94,7 +94,7 @@ class FutTicket {
 
     String seatClass = await sclass(c, s);
     String dataLine =
-        "$name,$number,${date.day}/${date.month}/${date.year},$f,$seatClass,id\n";
+        "$name,$number,${date.day}/${date.month}/${date.year},$f,$seatClass,$id\n";
 
     await file.writeAsString(dataLine, mode: FileMode.append);
   }

@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:fly_ziki/backend/flight.dart';
 import 'package:fly_ziki/backend/ticket.dart';
 
 class Booking extends StatefulWidget {
@@ -33,6 +32,7 @@ class _BookingState extends State<Booking> {
     DateTime today = DateTime(DateTime.now().month, DateTime.now().day);
     DateTime selectedDate = DateTime(date.month, date.day);
     if (_formKey.currentState!.validate()) {
+      final id = generateSixDigitNumber().toString();
       if (selectedDate.isAfter(today)) {
         await futTicket.ticket(
           _namecontroller.text,
@@ -76,6 +76,7 @@ class _BookingState extends State<Booking> {
               backgroundColor: Colors.red,
             ),
           );
+          Navigator.pop(context);
         }
       }
     }
@@ -246,6 +247,7 @@ class _BookingState extends State<Booking> {
                                 return 'Please enter Number';
                               }
                             },
+                            maxLength: 10,
                             decoration: InputDecoration(
                               prefix: Text("+92"),
                               hint: Text("  3XXXXXXXXX"),
@@ -276,7 +278,6 @@ class _BookingState extends State<Booking> {
                                     ),
                                     onPressed: () {
                                       _handleticket();
-                                      id = generateSixDigitNumber();
                                     },
                                     child: Container(
                                       width: 90,
@@ -484,11 +485,11 @@ class _BookingState extends State<Booking> {
         PopupMenuItem(height: 30, value: 1, child: citem("F1")),
         PopupMenuItem(height: 30, value: 2, child: citem("F2")),
         PopupMenuItem(height: 30, value: 3, child: citem("F3")),
-        PopupMenuItem(height: 30, value: 1, child: citem("F4")),
-        PopupMenuItem(height: 30, value: 2, child: citem("F5")),
-        PopupMenuItem(height: 30, value: 3, child: citem("F6")),
-        PopupMenuItem(height: 30, value: 1, child: citem("F7")),
-        PopupMenuItem(height: 30, value: 2, child: citem("F8")),
+        PopupMenuItem(height: 30, value: 4, child: citem("F4")),
+        PopupMenuItem(height: 30, value: 5, child: citem("F5")),
+        PopupMenuItem(height: 30, value: 6, child: citem("F6")),
+        PopupMenuItem(height: 30, value: 7, child: citem("F7")),
+        PopupMenuItem(height: 30, value: 8, child: citem("F8")),
       ],
       onSelected: (value) {
         setState(() {
@@ -519,9 +520,9 @@ class _BookingState extends State<Booking> {
         PopupMenuItem(height: 30, value: 1, child: citem("B1")),
         PopupMenuItem(height: 30, value: 2, child: citem("B2")),
         PopupMenuItem(height: 30, value: 3, child: citem("B3")),
-        PopupMenuItem(height: 30, value: 1, child: citem("B4")),
-        PopupMenuItem(height: 30, value: 2, child: citem("B5")),
-        PopupMenuItem(height: 30, value: 3, child: citem("B6")),
+        PopupMenuItem(height: 30, value: 4, child: citem("B4")),
+        PopupMenuItem(height: 30, value: 5, child: citem("B5")),
+        PopupMenuItem(height: 30, value: 6, child: citem("B6")),
       ],
       onSelected: (value) {
         setState(() {
@@ -572,19 +573,19 @@ class _BookingState extends State<Booking> {
         PopupMenuItem(height: 30, value: 1, child: citem("E1")),
         PopupMenuItem(height: 30, value: 2, child: citem("E2")),
         PopupMenuItem(height: 30, value: 3, child: citem("E3")),
-        PopupMenuItem(height: 30, value: 1, child: citem("E4")),
-        PopupMenuItem(height: 30, value: 2, child: citem("E5")),
-        PopupMenuItem(height: 30, value: 3, child: citem("E6")),
-        PopupMenuItem(height: 30, value: 1, child: citem("E7")),
-        PopupMenuItem(height: 30, value: 2, child: citem("E8")),
-        PopupMenuItem(height: 30, value: 1, child: citem("E9")),
-        PopupMenuItem(height: 30, value: 2, child: citem("E10")),
-        PopupMenuItem(height: 30, value: 3, child: citem("E11")),
-        PopupMenuItem(height: 30, value: 1, child: citem("E12")),
-        PopupMenuItem(height: 30, value: 2, child: citem("E13")),
-        PopupMenuItem(height: 30, value: 3, child: citem("E14")),
-        PopupMenuItem(height: 30, value: 1, child: citem("E15")),
-        PopupMenuItem(height: 30, value: 2, child: citem("E16")),
+        PopupMenuItem(height: 30, value: 4, child: citem("E4")),
+        PopupMenuItem(height: 30, value: 5, child: citem("E5")),
+        PopupMenuItem(height: 30, value: 6, child: citem("E6")),
+        PopupMenuItem(height: 30, value: 7, child: citem("E7")),
+        PopupMenuItem(height: 30, value: 8, child: citem("E8")),
+        PopupMenuItem(height: 30, value: 9, child: citem("E9")),
+        PopupMenuItem(height: 30, value: 10, child: citem("E10")),
+        PopupMenuItem(height: 30, value: 11, child: citem("E11")),
+        PopupMenuItem(height: 30, value: 12, child: citem("E12")),
+        PopupMenuItem(height: 30, value: 13, child: citem("E13")),
+        PopupMenuItem(height: 30, value: 14, child: citem("E14")),
+        PopupMenuItem(height: 30, value: 15, child: citem("E15")),
+        PopupMenuItem(height: 30, value: 16, child: citem("E16")),
       ],
       onSelected: (value) {
         setState(() {
