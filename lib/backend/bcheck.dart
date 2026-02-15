@@ -29,12 +29,14 @@ class check {
     return (a == 0) ? 2 : 1;
   }
 
+  // login page
   Future<void> repvalue() async {
     final file = await _localFile;
     if (!await file.exists()) await file.create(recursive: true);
     await file.writeAsString('1');
   }
 
+  // logout page
   Future<void> rpvalue() async {
     final file = await _localFile;
     if (!await file.exists()) await file.create(recursive: true);

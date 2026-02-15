@@ -57,7 +57,7 @@ class User {
   }
 
   Future<void> deldetails() async {
-    // del data at the tim of logout
+    // del data at the time of logout
     final file = await _localfile;
     final file1 = await _localFile1;
     final file2 = await _localFile2;

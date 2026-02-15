@@ -58,7 +58,7 @@ class _DestinationState extends State<Destination> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.grey,
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -177,21 +177,23 @@ class _DestinationState extends State<Destination> {
             customrow('Date : ', date),
             customrow(
               'Flight :',
-              flight == 1
+              flight == '1'
                   ? 'Sialkot - Islamabad'
-                  : flight == 2
+                  : flight == '2'
                   ? 'Islamabad - Sialkot'
-                  : flight == 3
+                  : flight == "3"
                   ? 'Sialkot - Karachi'
-                  : flight == 4
+                  : flight == "4"
                   ? 'Karachi - Sialkot'
-                  : flight == 5
+                  : flight == '5'
                   ? 'Lahore - Islamabad'
-                  : flight == 6
+                  : flight == '6'
                   ? 'Islamabad - Lahore'
-                  : flight == 7
+                  : flight == '7'
                   ? 'Peshawar - Karachi'
-                  : 'Karachi - Peshawar',
+                  : flight == '8'
+                  ? 'Karachi - Peshawar'
+                  : 'N/A',
             ),
             customrow('Seat : ', seat),
             customrow('ID : ', id),

@@ -1,9 +1,11 @@
+// flight info
+
 class data {
   static final flights = [
     flight(
       "Sialkot",
       "Islamabad",
-      "Departure time : 12:00 AM - Arrived lib/backend/flight.dart: 01:00 AM",
+      "Departure time : 12:00 AM - Arrived: 01:00 AM",
     ),
     flight(
       "Islamabad",

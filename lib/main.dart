@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fly_ziki/home/alert.dart';
 import 'package:fly_ziki/home/booking.dart';
 import 'package:fly_ziki/home/destination.dart';
 import 'package:fly_ziki/home/schedule.dart';
@@ -43,7 +44,7 @@ class MainApp extends StatelessWidget {
         MyRoutes.destinationRoute: (context) => Destination(),
         MyRoutes.scheduleRoute: (context) => Schedule(),
         MyRoutes.supportRoute: (context) => Support(),
-        MyRoutes.alertRoute: (context) => Support(),
+        MyRoutes.alertRoute: (context) => Alert(),
       },
     );
   }
